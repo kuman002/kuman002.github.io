@@ -51,6 +51,7 @@ npm run og
 ## Motion system
 
 - Lenis for smooth scrolling, the reading-progress bar, and anchor navigation.
+- A CSS intro (1.75s, a request crossing the pipeline) plays once per tab session. Any input skips it; it is off for reduced motion, `#section` links and no-JS.
 - IntersectionObserver for scroll reveals.
-- `src/components/network/` draws the animated canvas background in vanilla TS (canvas + telemetry HUD, no React). It hydrates on idle, drops to ~30fps after 1.5s without input, and pauses in hidden tabs.
+- `src/components/network/` draws the animated canvas background in vanilla TS (canvas + telemetry HUD, no React). It hydrates on idle, stops drawing after 2s without input (scroll, pointer or resize wakes it), and pauses in hidden tabs.
 - With reduced motion enabled, the reveal animations are skipped and the canvas redraws only on scroll, pointer or resize.

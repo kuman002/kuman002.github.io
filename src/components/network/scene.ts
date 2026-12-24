@@ -11,6 +11,8 @@ export interface NetworkScene {
   dismiss: () => void;
 }
 
+const IDLE_STOP_MS = 2000;
+
 // Framework-agnostic canvas scene. Owns all state, the render loop and the
 // telemetry overlay; the caller only wires it to a canvas + overlay element.
 export function createNetworkScene(
@@ -24,6 +26,7 @@ export function createNetworkScene(
   const ctx = maybeCtx;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isTouch = window.matchMedia("(pointer: coarse)").matches;
 
   let started = false;
   let width = 0;
@@ -32,7 +35,6 @@ export function createNetworkScene(
   let animationId = 0;
   let isVisible = !document.hidden;
   let lastInteraction = performance.now();
-  let lastDraw = 0;
   let resizeObserver: ResizeObserver | null = null;
 
   let activeData: TelemetryData | null = null;
@@ -47,14 +49,16 @@ export function createNetworkScene(
     if (!animationId && isVisible) animationId = requestAnimationFrame(render);
   }
 
-  // Full frame rate while the user scrolls/points; reduced motion only redraws on these events.
+  // Animates for IDLE_STOP_MS after the last input, then stops; reduced motion draws one frame per event.
   function wake() {
     lastInteraction = performance.now();
     schedule();
   }
 
-  // Smooth scroll interpolation
-  let scrollCurrent = window.scrollY;
+  function handleLayoutChange() {
+    updateDocHeight();
+    wake();
+  }
 
   function handleScroll() {
     wake();
@@ -100,16 +104,26 @@ export function createNetworkScene(
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const widthChanged = window.innerWidth !== width;
     width = window.innerWidth;
-    height = window.innerHeight;
+    // Mobile address bars change the height mid-scroll: keep the taller canvas instead of rebuilding it.
+    height = isTouch && !widthChanged ? Math.max(height, window.innerHeight) : window.innerHeight;
 
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
+    const pixelWidth = Math.floor(width * dpr);
+    const pixelHeight = Math.floor(height * dpr);
+    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
 
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (widthChanged) scatterNodes();
+    handleLayoutChange();
+  }
 
+  function scatterNodes() {
     // Re-populate neural nodes with lighter depth factors (lower density)
     const targetCount = width < 768 ? 16 : 24;
     neuralNodes.length = 0;
@@ -133,8 +147,6 @@ export function createNetworkScene(
         isNeuronCore,
       });
     }
-    updateDocHeight();
-    wake();
   }
 
   // Instantiate architecture modules state
@@ -145,26 +157,26 @@ export function createNetworkScene(
   }));
 
   let lastTime = performance.now();
+  let animSeconds = 0; // counts drawn time only, so the pulse resumes where it stopped
 
   function render(now: number) {
     animationId = 0;
     if (!isVisible) return;
 
-    if (!prefersReducedMotion) {
+    if (!prefersReducedMotion && now - lastInteraction < IDLE_STOP_MS) {
       animationId = requestAnimationFrame(render);
-      // Idle for 1.5s: drop to ~30fps to save CPU/battery.
-      if (now - lastInteraction > 1500 && now - lastDraw < 32) return;
     }
-    lastDraw = now;
 
-    const delta = Math.min((now - lastTime) / 1000, 0.1);
+    const delta = Math.min(Math.max(0, now - lastTime) / 1000, 0.1);
     lastTime = now;
+    animSeconds += delta;
+    const frames = delta * 60; // speeds below are tuned per 60Hz frame
 
-    // Responsive smooth scroll lerp: tightly bound to scroll without sluggish delay
-    scrollCurrent += (window.scrollY - scrollCurrent) * (prefersReducedMotion ? 1 : 0.28);
+    // Lenis already smooths the page scroll, so follow it exactly
+    const scrollCurrent = window.scrollY;
 
     // Smooth mouse parallax
-    const mouseLerp = prefersReducedMotion ? 1 : 0.05;
+    const mouseLerp = prefersReducedMotion ? 1 : 1 - Math.pow(0.95, frames);
     mouse.currentX += (mouse.targetX - mouse.currentX) * mouseLerp;
     mouse.currentY += (mouse.targetY - mouse.currentY) * mouseLerp;
 
@@ -193,15 +205,14 @@ export function createNetworkScene(
     // ========================================================
     // 2. NEURAL NETWORK ANIMATION (Synaptic Graph & Parallax)
     // ========================================================
-    const tSeconds = now / 1000;
     const loopHeight = height + 320;
 
     for (let i = 0; i < neuralNodes.length; i++) {
       const node = neuralNodes[i];
 
       if (!prefersReducedMotion) {
-        node.x += node.vx;
-        node.baseY += node.vy;
+        node.x += node.vx * frames;
+        node.baseY += node.vy * frames;
 
         if (node.x < 0) node.x = width;
         else if (node.x > width) node.x = 0;
@@ -250,7 +261,7 @@ export function createNetworkScene(
     // Draw Neural Nodes
     for (let i = 0; i < neuralNodes.length; i++) {
       const node = neuralNodes[i];
-      const pulse = Math.sin(tSeconds * node.pulseSpeed + node.pulsePhase);
+      const pulse = Math.sin(animSeconds * node.pulseSpeed + node.pulsePhase);
       const currentAlpha = Math.max(0.08, node.baseAlpha + pulse * 0.12);
 
       if (node.isNeuronCore) {
@@ -758,7 +769,8 @@ export function createNetworkScene(
         }
 
         targetX = Math.max(12, Math.min(width - boxWidth - 12, targetX));
-        targetY = Math.max(12, Math.min(height - boxHeight - 12, targetY));
+        // Real viewport height: on touch the canvas can be taller than the visible area
+        targetY = Math.max(12, Math.min(window.innerHeight - boxHeight - 12, targetY));
 
         overlay.setPosition(targetX, targetY);
 
@@ -812,9 +824,10 @@ export function createNetworkScene(
     started = true;
     resize();
     if (typeof ResizeObserver !== "undefined") {
-      resizeObserver = new ResizeObserver(updateDocHeight);
+      resizeObserver = new ResizeObserver(handleLayoutChange);
       resizeObserver.observe(document.documentElement);
     }
+    document.fonts.addEventListener("loadingdone", wake); // redraw canvas text once its font arrives
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", resize);
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
@@ -848,6 +861,7 @@ export function createNetworkScene(
     pause();
     resizeObserver?.disconnect();
     resizeObserver = null;
+    document.fonts.removeEventListener("loadingdone", wake);
     window.removeEventListener("scroll", handleScroll);
     window.removeEventListener("resize", resize);
     window.removeEventListener("mousemove", handleMouseMove);

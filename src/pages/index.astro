@@ -89,6 +89,40 @@ const skillGroups = [
 ---
 
 <BaseLayout>
+  <!-- Intro: one request crosses the pipeline, then the page is revealed. Hidden unless the script opts in. -->
+  <div class="intro-screen" aria-hidden="true">
+    <span class="logo-badge intro-badge">KK</span>
+    <div class="intro-rail">
+      {
+        ["INGRESS", "AUTH", "COMPUTE", "200 OK"].map((label, i) => (
+          <span class="intro-node" style={`--i:${i}`}>
+            {label}
+          </span>
+        ))
+      }
+      <span class="intro-packet"></span>
+    </div>
+  </div>
+  <script is:inline>
+    (() => {
+      // Once per tab session; never for reduced motion or links straight to a section.
+      if (location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      try {
+        if (sessionStorage.getItem("intro-seen")) return;
+        sessionStorage.setItem("intro-seen", "1");
+      } catch {
+        return; // storage blocked: skip it rather than replay on every load
+      }
+      const root = document.documentElement;
+      root.classList.add("intro");
+      const end = () => root.classList.remove("intro");
+      // Any input skips it
+      for (const type of ["pointerdown", "keydown", "wheel", "touchstart"])
+        addEventListener(type, end, { once: true, passive: true });
+      setTimeout(end, 2500); // after the delayed hero entrance; sooner would make it jump
+    })();
+  </script>
+
   <!-- Clean Sticky Navigation Header -->
   <header class="nav-header">
     <div class="container nav-container">

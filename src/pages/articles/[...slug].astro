@@ -61,9 +61,7 @@ const Content = article && (await render(article)).Content;
       <ul class="exp-points">
         {articles.map(({ id, data }) => (
           <li>
-            <a class="text-link" href={`/articles/${id}/`}>
-              {headline(data.title)}
-            </a>
+            <a class="text-link" href={`/articles/${id}/`} set:text={headline(data.title)} />
             {" · "}
             {data.description}
           </li>

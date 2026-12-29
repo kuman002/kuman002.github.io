@@ -3,6 +3,20 @@
    Focused on clarity, readability, and effortless performance.
    ======================================================== */
 
+/* Fallbacks with the web fonts' letter widths, so text doesn't re-wrap when those arrive. Letters only: arrows keep their usual font. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 106.6%;
+  unicode-range: U+0000-00FF;
+}
+
+@font-face {
+  font-family: "DM Mono Fallback";
+  src: local("Courier New");
+  unicode-range: U+0000-00FF;
+}
+
 :root {
   --bg: #090d14;
   --bg-subtle: #0f1523;
@@ -23,9 +37,10 @@
 
   --max-w: 1100px;
   --font-sans:
-    "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    "Inter Variable", "Inter", "Inter Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
   --font-display: "Space Grotesk Variable", "Space Grotesk", sans-serif;
-  --font-mono: "DM Mono", monospace;
+  --font-mono: "DM Mono", "DM Mono Fallback", monospace;
 
   --radius-sm: 6px;
   --radius-md: 10px;

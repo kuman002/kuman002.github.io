@@ -41,9 +41,7 @@ projects.sort((a, b) => a.data.order - b.data.order);
     {
       moreProjects.map((project) => (
         <li>
-          <a class="text-link" href={project.url}>
-            {project.name}
-          </a>
+          <a class="text-link" href={project.url} set:text={project.name} />
           {" · "}
           {project.stack.slice(0, 3).join(", ")}
         </li>

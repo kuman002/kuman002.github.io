@@ -279,7 +279,8 @@ const skillGroups = [
               <div>
                 <h3 class="exp-role">Serverless Backend Architecture & Cloud Systems</h3>
                 <div class="exp-company">
-                  Meyi Cloud Solutions Private Limited · Associate Software Developer
+                  Meyi Cloud Solutions Private Limited · Associate Software Developer · May 2026 —
+                  Present
                 </div>
               </div>
               <span class="exp-badge">Proprietary System</span>
@@ -319,36 +320,39 @@ const skillGroups = [
           <article class="exp-card reveal-item">
             <div class="exp-card-header">
               <div>
-                <h3 class="exp-role">Healthcare RIS/PACS Platform (7XT RIS/PACS)</h3>
-                <div class="exp-company">
-                  Meyi Cloud Solutions Private Limited · Sanitized Case Study
-                </div>
+                <h3 class="exp-role">Healthcare RIS/PACS System</h3>
+                <div class="exp-company">Backend Development · Confidential Client Project</div>
               </div>
               <span class="exp-badge">Healthcare Platform</span>
             </div>
             <ul class="exp-points">
               <li>
-                Designed backend RESTful APIs orchestrating multi-modality patient appointments,
-                radiologist study worklists, and structured diagnostic reporting pipelines.
+                Built temporary appointment slot holds with Redis and WebSockets, so two staff
+                members don't book the same machine and time. Unused holds expire after five
+                minutes.
               </li>
               <li>
-                Ensured clinical data consistency across multi-tenant hospital environments through
-                transactional PostgreSQL schemas, database constraints, and DICOM metadata tagging.
+                Developed study assignment for radiologists and technicians, live worklist counts,
+                and configurable safety-screening questions for patients before a scan.
               </li>
               <li>
-                Packaged modular backend services into Docker containers, optimized complex
-                relational queries for high-volume imaging records, and monitored operational health
-                metrics on AWS.
+                Worked on the reporting workflow, a digital patient-consent module, and the DICOM
+                worklist and HL7 messaging that connect bookings to the imaging system.
+              </li>
+              <li>
+                Wrote unit tests alongside these features in a multi-clinic NestJS and PostgreSQL
+                codebase.
               </li>
             </ul>
             <div class="tech-tags">
               <span class="tech-tag">TypeScript</span>
               <span class="tech-tag">NestJS</span>
               <span class="tech-tag">PostgreSQL</span>
-              <span class="tech-tag">AWS</span>
-              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">Prisma</span>
+              <span class="tech-tag">Redis</span>
+              <span class="tech-tag">WebSockets</span>
               <span class="tech-tag">DICOM</span>
-              <span class="tech-tag">Microservices</span>
+              <span class="tech-tag">HL7</span>
             </div>
           </article>
 

@@ -67,7 +67,8 @@ export const featuredProjects: FeaturedProject[] = [
         "A LangGraph router asks the language model to classify each question, then sends it to one of four agents: weather, documents, meeting advice or database. If the documents don't have the answer, it searches the web.",
       "Trade-off":
         "Each question goes to exactly one agent. That keeps the flow easy to follow, but it can't combine answers from several.",
-      Tests: "No automated tests yet.",
+      Tests:
+        "13 security tests covering uploads, database access and API calls. The agents' answers aren't tested yet.",
       Limitations:
         "It doesn't remember earlier messages, and uploaded documents are lost on restart.",
     },

@@ -6,7 +6,14 @@ import tseslint from "typescript-eslint";
 
 export default [
   {
-    ignores: ["dist/**", ".astro/**", "node_modules/**", "public/**", "package-lock.json"],
+    ignores: [
+      "dist/**",
+      ".astro/**",
+      "node_modules/**",
+      "public/**",
+      "package-lock.json",
+      "test-results/**",
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -18,7 +25,7 @@ export default [
     },
   },
   {
-    files: ["scripts/**/*.{cjs,mjs}", "*.config.mjs"],
+    files: ["scripts/**/*.{cjs,mjs}", "*.config.{mjs,ts}"],
     languageOptions: {
       globals: { ...globals.node },
     },

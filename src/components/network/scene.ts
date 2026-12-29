@@ -285,10 +285,11 @@ export function createNetworkScene(
     // ========================================================
     // 3. ARCHITECTURE PIPELINE (CALCULATE POSITIONS SAFELY)
     // ========================================================
-    // Single-column layout (900px in clean.css) has no free margin: keep the lines, drop cards, labels and pop-up
-    const isNarrow = width <= 900;
-    const leftInset = isNarrow ? 16 : Math.max(32, width * 0.06);
-    const rightInset = isNarrow ? 16 : Math.max(32, width * 0.06);
+    // Free space beside the text (.container in clean.css: 1100px wide, 40px padding).
+    // Without room for a card there, keep the lines but drop cards, labels and pop-up.
+    const margin = (width - 1100) / 2 + 40;
+    const isNarrow = margin < 184;
+    const inset = isNarrow ? 16 : Math.min(width * 0.06, margin - 175);
 
     const maxScroll = Math.max(1, docHeight - height);
     const scrollFraction = Math.min(1, Math.max(0, scrollCurrent / maxScroll));
@@ -301,8 +302,8 @@ export function createNetworkScene(
 
       let xPos =
         m.align === "left"
-          ? leftInset + mouse.currentX * 0.3
-          : width - m.width - rightInset + mouse.currentX * 0.3;
+          ? inset + mouse.currentX * 0.3
+          : width - m.width - inset + mouse.currentX * 0.3;
 
       xPos = Math.max(12, Math.min(width - m.width - 12, xPos));
 
@@ -573,6 +574,7 @@ export function createNetworkScene(
         const textW = ctx.measureText(label).width;
         const chipX = ptHead.x + 8;
         const chipY = ptHead.y - 6;
+        if (chipX + textW + 3 > margin && chipX - 3 < width - margin) return; // would cover text
 
         ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
         ctx.strokeStyle = isOutput ? "rgba(129, 140, 248, 0.4)" : "rgba(56, 189, 248, 0.4)";

@@ -938,7 +938,8 @@ img {
   .nav-actions {
     margin-left: auto;
   }
-  .nav-toggle {
+  /* The menu needs JS, so don't show a dead button without it */
+  .js .nav-toggle {
     display: flex;
   }
   .nav-links {

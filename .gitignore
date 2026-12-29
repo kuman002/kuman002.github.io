@@ -3,6 +3,7 @@ node_modules/
 
 # Build & Cache
 dist/
+test-results/
 .astro/
 
 # Logs

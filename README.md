@@ -24,6 +24,7 @@ The build script copies the existing portrait (`.jpg` + optimized `.webp`), rés
 npm run lint          # ESLint
 npm run format:check  # Prettier
 npm run check         # astro check (types + Astro diagnostics)
+npm run build && npm test  # browser and accessibility tests (first time: npx playwright install --with-deps chromium)
 ```
 
 CI runs all three plus the build on every push and pull request.
@@ -53,5 +54,5 @@ npm run og
 - Lenis for smooth scrolling, the reading-progress bar, and anchor navigation.
 - A CSS intro (1.2s, a request crossing the pipeline) plays once per tab session. Any input skips it; it is off on phones, for reduced motion, `#section` links and no-JS.
 - IntersectionObserver for scroll reveals.
-- `src/components/network/` draws the animated canvas background in vanilla TS (canvas + telemetry HUD, no React; screens up to 900px wide get only the lines and dots). It hydrates on idle, stops drawing after 2s without input (scroll, pointer or resize wakes it), and pauses in hidden tabs.
+- `src/components/network/` draws the animated canvas background in vanilla TS (canvas + telemetry HUD, no React; screens without room beside the text, below about 1390px, get only the lines and dots). It hydrates on idle, stops drawing after 2s without input (scroll, pointer or resize wakes it), and pauses in hidden tabs.
 - With reduced motion enabled, the reveal animations are skipped and the canvas redraws only on scroll, pointer or resize.

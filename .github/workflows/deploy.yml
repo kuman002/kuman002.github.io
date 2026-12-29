@@ -41,6 +41,12 @@ jobs:
       - name: Build Astro site
         run: npm run build
 
+      - name: Install test browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser and accessibility tests
+        run: npm test
+
       # Pull requests validate the build but must not publish the site.
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'

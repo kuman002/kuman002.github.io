@@ -1,0 +1,53 @@
+---
+import { getCollection } from "astro:content";
+import { pages } from "../../config/seo";
+import { moreProjects } from "../../data/projects";
+import SubPage from "../../layouts/SubPage.astro";
+
+const projects = await getCollection("projects");
+projects.sort((a, b) => a.data.order - b.data.order);
+---
+
+<SubPage
+  {...pages["/projects/"]}
+  heading="Projects by Kumaresan K"
+  eyebrow="Case studies & source code"
+  crumbs={[{ name: "Projects", path: "/projects/" }]}
+>
+  <div class="prose">
+    <p>
+      Each case study explains the problem, the main choices and their trade-offs, how the project
+      was tested, and what it still can't do.
+    </p>
+  </div>
+  <h2 class="projects-more-title">Case studies</h2>
+  <div class="projects-grid">
+    {
+      projects.map(({ id, data }) => (
+        <a class="project-card" href={`/projects/${id}/`}>
+          <div>
+            <div class="project-card-top">
+              <span class="project-category">{data.type}</span>
+            </div>
+            <h3 class="project-title">{data.name}</h3>
+            <p class="project-desc">{data.description}</p>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+  <h2 class="projects-more-title">More on GitHub</h2>
+  <ul class="exp-points">
+    {
+      moreProjects.map((project) => (
+        <li>
+          <a class="text-link" href={project.url}>
+            {project.name}
+          </a>
+          {" · "}
+          {project.stack.slice(0, 3).join(", ")}
+        </li>
+      ))
+    }
+  </ul>
+</SubPage>

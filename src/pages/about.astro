@@ -1,0 +1,98 @@
+---
+import { getCollection } from "astro:content";
+import { pages, site } from "../config/seo";
+import SubPage from "../layouts/SubPage.astro";
+
+const projects = await getCollection("projects");
+projects.sort((a, b) => a.data.order - b.data.order);
+---
+
+<SubPage
+  {...pages["/about/"]}
+  heading="About Kumaresan K"
+  eyebrow="Backend engineering · Cloud · Applied AI"
+  crumbs={[{ name: "About", path: "/about/" }]}
+  isProfile
+>
+  <article class="prose">
+    <img
+      class="about-portrait"
+      src="/Kumaresan%20K.webp"
+      alt="Portrait of Kumaresan K"
+      width="390"
+      height="508"
+    />
+    <p>
+      I'm Kumaresan K, an Associate Software Developer in India. I work on backend and cloud systems
+      with Node.js, TypeScript, PostgreSQL and AWS, and I build applied AI projects in my own time.
+      Online, I use the name <a href={site.github}>kuman002</a>.
+    </p>
+    <p>
+      My main focus is event-driven services, AWS deployments and PostgreSQL databases with
+      field-level encryption. Outside work I experiment with LangGraph agents, change data capture
+      and other applied AI tools.
+    </p>
+
+    <h2>Experience</h2>
+    <h3>Associate Software Developer, Meyi Cloud Solutions Private Limited</h3>
+    <p>May 2026 to present</p>
+    <ul>
+      <li>Sign-up, one-time passcode and token handling with AWS Cognito.</li>
+      <li>
+        Field-level encryption with AES-256-GCM, with HMAC-SHA256 blind indexes so encrypted records
+        can still be searched.
+      </li>
+      <li>A ticket management system with Drizzle ORM and PostgreSQL.</li>
+      <li>API Gateway request validation and shared AWS Lambda layers.</li>
+    </ul>
+    <h3>Healthcare RIS/PACS system, confidential client project</h3>
+    <p>
+      Backend features with NestJS, PostgreSQL and Redis: temporary appointment slot holds, study
+      assignment and reporting.
+    </p>
+
+    <h2>Education</h2>
+    <p>
+      B.E. in Computer Science &amp; Engineering, specializing in data science. Annamalai
+      University, 2022 to 2026.
+    </p>
+
+    <h2>Certificates</h2>
+    <p>All three are issued by IBM through Credly.</p>
+    <ul>
+      {
+        site.certificates.map((certificate) => (
+          <li>
+            {certificate.name}, {certificate.shown}
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>What I work with</h2>
+    <ul>
+      <li><strong>Backend:</strong> Node.js, TypeScript, NestJS, FastAPI and Python.</li>
+      <li><strong>Data:</strong> PostgreSQL, Drizzle ORM, Prisma, Redis, BullMQ and pgvector.</li>
+      <li><strong>Cloud:</strong> AWS Lambda, API Gateway, Cognito, RDS, S3 and Docker.</li>
+      <li><strong>Applied AI:</strong> retrieval-augmented generation, LangGraph and ChromaDB.</li>
+    </ul>
+
+    <h2>Project case studies</h2>
+    <ul>
+      {
+        projects.map(({ id, data }) => (
+          <li>
+            <a href={`/projects/${id}/`}>{data.name}</a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>Find me</h2>
+    <p>
+      I'm on <a href={site.github}>GitHub</a> and <a href={site.linkedin}>LinkedIn</a>. You can also
+      read my <a href="/Kumaresan.pdf">résumé (PDF)</a> or
+      <a href="mailto:kumaresk002@gmail.com">send me an email</a>.
+    </p>
+  </article>
+</SubPage>

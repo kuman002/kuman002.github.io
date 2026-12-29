@@ -1,4 +1,6 @@
 interface FeaturedProject {
+  /** File name in src/content/projects */
+  slug: string;
   type: string;
   name: string;
   status: string;
@@ -18,6 +20,7 @@ interface Project {
 export const featuredProjects: FeaturedProject[] = [
   {
     type: "AI · Backend · Change Data Capture",
+    slug: "db-native-rag-widget",
     name: "DB-Native RAG Chatbot Widget",
     status: "Solo project · Prototype",
     details: {
@@ -42,6 +45,7 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     type: "Offline AI · Desktop automation",
+    slug: "milo",
     name: "M.I.L.O. — Offline AI Assistant",
     status: "Solo project",
     details: {
@@ -50,7 +54,7 @@ export const featuredProjects: FeaturedProject[] = [
         "Speech recognition runs on the PC with faster-whisper. Commands manage tasks, habits, reminders and spending, and transaction details are encrypted before they are saved.",
       "Trade-off":
         "A local Llama 3 model is optional. Without it, a rule-based parser handles commands: faster and lighter, but it understands fewer ways of saying the same thing.",
-      Tests: "11 test files covering command parsing, voice, data storage and automation.",
+      Tests: "17 test files covering command parsing, voice, data storage and automation.",
       Limitations: "Built for Windows. The speech model is downloaded once, on first use.",
     },
     stack: ["Python", "PyQt5", "faster-whisper", "SQLite", "Ollama"],
@@ -58,6 +62,7 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     type: "AI agents · LangGraph",
+    slug: "agentic-ai-backend",
     name: "Agentic AI Backend",
     status: "Solo project",
     details: {

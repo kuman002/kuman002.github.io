@@ -1,7 +1,16 @@
+import { getCollection } from "astro:content";
 import { pages } from "../config/seo";
 
-export function GET() {
+export async function GET() {
   const entries = Object.entries(pages).map(([path, page]) => [path, page.updated]);
+  for (const { id, data } of await getCollection("projects"))
+    entries.push([`/projects/${id}/`, data.updated]);
+  const articles = await getCollection("articles", ({ data }) => !data.draft);
+  if (articles.length) {
+    const dates = articles.map(({ data }) => data.updated).sort();
+    entries.push(["/articles/", dates[dates.length - 1]]);
+  }
+  for (const { id, data } of articles) entries.push([`/articles/${id}/`, data.updated]);
 
   const urls = entries.map(
     ([path, updated]) =>

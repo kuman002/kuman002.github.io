@@ -1,0 +1,35 @@
+---
+// Every page except the homepage: header, breadcrumbs, one h1, content, footer
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import type { Crumb, PageMeta } from "../config/seo";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props extends PageMeta {
+  heading: string;
+  eyebrow: string;
+  crumbs: Crumb[];
+  isProfile?: boolean;
+  isArticle?: boolean;
+  schema?: Record<string, unknown>[];
+}
+
+const { heading, eyebrow, ...meta } = Astro.props;
+const crumbs = [{ name: "Home", path: "/" }, ...meta.crumbs];
+---
+
+<BaseLayout {...meta} crumbs={crumbs}>
+  <SiteHeader home="/" />
+  <main id="main" tabindex="-1" class="subpage">
+    <div class="container">
+      <Breadcrumbs crumbs={crumbs} />
+      <div class="section-head">
+        <p class="section-eyebrow">{eyebrow}</p>
+        <h1 class="section-title">{heading}</h1>
+      </div>
+      <slot />
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

@@ -293,7 +293,7 @@ const skillGroups = [
                 <div class="exp-card-header">
                   <div>
                     <h3 class="exp-role">
-                      {p.name}
+                      <a href={`/projects/${p.slug}/`}>{p.name}</a>
                     </h3>
                     <div class="exp-company">{p.type}</div>
                   </div>
@@ -332,7 +332,7 @@ const skillGroups = [
         </div>
 
         <h3 class="projects-more-title reveal-item">
-          More projects
+          <a href="/projects/">More projects</a>
         </h3>
         <div class="projects-grid">
           {
@@ -399,7 +399,7 @@ const skillGroups = [
         <div class="section-head reveal-item">
           <p class="section-eyebrow">Engineering Background</p>
           <h2 class="section-title">
-            About my work.
+            <a href="/about/">About my work.</a>
           </h2>
         </div>
 

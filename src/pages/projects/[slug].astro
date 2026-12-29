@@ -1,0 +1,68 @@
+---
+import { getCollection, render } from "astro:content";
+import { personRef } from "../../config/seo";
+import SubPage from "../../layouts/SubPage.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  projects.sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { name, type, repo, language, stack, ...meta } = project.data;
+const path = `/projects/${project.id}/`;
+const url = new URL(path, Astro.site).href;
+const { Content } = await render(project);
+
+const schema = [
+  {
+    "@type": "TechArticle",
+    "@id": `${url}#article`,
+    headline: `${name}: case study`,
+    description: meta.description,
+    datePublished: meta.published,
+    dateModified: meta.updated,
+    author: personRef,
+    about: { "@id": `${url}#code` },
+  },
+  {
+    "@type": "SoftwareSourceCode",
+    "@id": `${url}#code`,
+    name,
+    codeRepository: repo,
+    programmingLanguage: language,
+    author: personRef,
+  },
+];
+---
+
+<SubPage
+  title={meta.title}
+  description={meta.description}
+  updated={meta.updated}
+  heading={name}
+  eyebrow={type}
+  crumbs={[
+    { name: "Projects", path: "/projects/" },
+    { name, path },
+  ]}
+  isArticle
+  schema={schema}
+>
+  <article class="prose">
+    <div class="tech-tags">
+      {stack.map((item) => <span class="tech-tag">{item}</span>)}
+    </div>
+    <Content />
+    <h2>Source code</h2>
+    <p>
+      The full code is on GitHub: <a href={repo}>{repo.replace("https://", "")}</a>. Built by
+      <a href="/about/">Kumaresan K</a>.
+    </p>
+    <p>Next case study: <a href={`/projects/${next.id}/`}>{next.data.name}</a></p>
+  </article>
+</SubPage>

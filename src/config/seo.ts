@@ -39,6 +39,18 @@ export const pages = {
       "Official portfolio of Kumaresan K, a backend and cloud engineer specializing in Node.js, TypeScript, NestJS, PostgreSQL and AWS.",
     updated: "2026-12-29",
   },
+  "/about/": {
+    title: "About Kumaresan K | Associate Software Developer",
+    description:
+      "Who Kumaresan K is: an Associate Software Developer in India working on Node.js, PostgreSQL and AWS backends, with a data science degree.",
+    updated: "2026-12-29",
+  },
+  "/projects/": {
+    title: "Projects by Kumaresan K | Backend & Applied AI",
+    description:
+      "Open source projects by Kumaresan K, with case studies on a PostgreSQL RAG chatbot, an offline voice assistant and a LangGraph agent backend.",
+    updated: "2026-12-29",
+  },
 } satisfies Record<string, PageMeta>;
 
 export interface Crumb {

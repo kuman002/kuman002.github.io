@@ -4,22 +4,21 @@ import "@fontsource-variable/space-grotesk";
 import "@fontsource/dm-mono/400.css";
 import "@fontsource/dm-mono/500.css";
 import "../styles/clean.css";
+import { pageGraph, site, type Crumb, type PageMeta } from "../config/seo";
 
-const {
-  title = "Kumaresan Kanthasamy — Backend & Cloud Systems Engineer",
-  description = "Backend and cloud engineer building serverless systems, encrypted databases and microservices with TypeScript, Node.js, PostgreSQL and AWS.",
-  noindex = false,
-} = Astro.props;
+interface Props extends PageMeta {
+  isProfile?: boolean;
+  isArticle?: boolean;
+  noindex?: boolean;
+  crumbs?: Crumb[];
+  schema?: Record<string, unknown>[];
+}
 
-const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Kumaresan Kanthasamy",
-  jobTitle: "Backend & Cloud Systems Engineer",
-  url: "https://kumaresan.is-a.dev/",
-  image: "https://kumaresan.is-a.dev/Kumaresan%20K.jpg",
-  sameAs: ["https://github.com/kuman002", "https://www.linkedin.com/in/kumaresan-k-4289452b4"],
-};
+const { title, description, updated, isProfile = false, isArticle = false } = Astro.props;
+const { noindex = false, crumbs = [], schema = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const { shareImage } = site;
+const graph = pageGraph({ title, description, updated, url: canonical, isProfile, crumbs, schema });
 ---
 
 <!doctype html>
@@ -33,16 +32,37 @@ const person = {
       root.classList.add("js");
       setTimeout(() => root.hasAttribute("data-revealed") || root.classList.remove("js"), 3000);
     </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    {noindex && <meta name="robots" content="noindex" />}
     {
-      noindex ? (
-        <meta name="robots" content="noindex" />
-      ) : (
-        <link rel="canonical" href="https://kumaresan.is-a.dev/" />
+      !noindex && (
+        <Fragment>
+          <link rel="canonical" href={canonical} />
+          <meta name="robots" content="index, follow, max-image-preview:large" />
+          <meta
+            property="og:type"
+            content={isArticle ? "article" : isProfile ? "profile" : "website"}
+          />
+          <meta property="og:site_name" content={site.name} />
+          <meta property="og:locale" content={site.locale} />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:image" content={shareImage.url} />
+          <meta property="og:image:width" content={String(shareImage.width)} />
+          <meta property="og:image:height" content={String(shareImage.height)} />
+          <meta property="og:image:alt" content={shareImage.alt} />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content={title} />
+          <meta name="twitter:description" content={description} />
+          <meta name="twitter:image" content={shareImage.url} />
+          <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
+        </Fragment>
       )
     }
     <meta name="theme-color" content="#090d14" />
-    <meta name="description" content={description} />
-    <meta name="author" content="Kumaresan Kanthasamy" />
     <!-- Favicon & Icons for all browsers and search engines -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -52,32 +72,6 @@ const person = {
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Kumaresan Kanthasamy" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content="https://kumaresan.is-a.dev/" />
-    <meta property="og:image" content="https://kumaresan.is-a.dev/og.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Kumaresan Kanthasamy — Backend & Cloud Systems Engineer"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
-    <!-- Site name shown in Google results instead of "is-a.dev" -->
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: "Kumaresan Kanthasamy",
-        alternateName: ["Kumaresan K"],
-        url: "https://kumaresan.is-a.dev/",
-      })}
-    />
-    <title>{title}</title>
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>

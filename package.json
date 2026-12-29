@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "playwright test",
+    "test:seo": "playwright test seo",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",

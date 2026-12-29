@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { pages, site } from "../config/seo";
 import { featuredProjects, moreProjects } from "../data/projects";
 
 const skillGroups = [
@@ -30,7 +33,7 @@ const skillGroups = [
 ];
 ---
 
-<BaseLayout>
+<BaseLayout {...pages["/"]} isProfile>
   <!-- Intro: one request crosses the pipeline, then the page is revealed. Hidden unless the script opts in. -->
   <div class="intro-screen" aria-hidden="true">
     <span class="logo-badge intro-badge">KK</span>
@@ -69,41 +72,7 @@ const skillGroups = [
     })();
   </script>
 
-  <!-- Clean Sticky Navigation Header -->
-  <header class="nav-header">
-    <div class="container nav-container">
-      <a href="#hero" class="nav-logo">
-        <span class="logo-badge" aria-hidden="true">KK</span>
-        <span>Kumaresan K</span>
-      </a>
-      <nav aria-label="Main Navigation">
-        <ul class="nav-links" id="primary-nav">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <div class="nav-actions">
-        <a href="Kumaresan.pdf" target="_blank" rel="noopener" class="nav-cta">
-          <span>Résumé</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <button
-          type="button"
-          class="nav-toggle"
-          aria-label="Toggle navigation"
-          aria-controls="primary-nav"
-          aria-expanded="false"
-        >
-          <span class="nav-toggle-bar" aria-hidden="true"></span>
-          <span class="nav-toggle-bar" aria-hidden="true"></span>
-          <span class="nav-toggle-bar" aria-hidden="true"></span>
-        </button>
-      </div>
-    </div>
-  </header>
+  <SiteHeader />
 
   <main id="main" tabindex="-1">
     <!-- Hero Section -->
@@ -115,7 +84,7 @@ const skillGroups = [
             <span>Available for Backend & Cloud Roles</span>
           </div>
           <h1 class="hero-title">
-            <span class="hero-name">Kumaresan Kanthasamy</span>
+            <span class="hero-name">Kumaresan K</span>
             Engineering reliable backends & cloud architectures.
           </h1>
           <p class="hero-subtitle">Associate Software Developer · India</p>
@@ -128,25 +97,15 @@ const skillGroups = [
               <span>Start a conversation</span>
               <span aria-hidden="true">→</span>
             </a>
-            <a href="Kumaresan.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
+            <a href="/Kumaresan.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
               <span>View Résumé</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <a
-              href="https://github.com/kuman002"
-              target="_blank"
-              rel="noopener"
-              class="btn btn-ghost"
-            >
+            <a href={site.github} target="_blank" rel="noopener" class="btn btn-ghost">
               <span>GitHub</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <a
-              href="https://www.linkedin.com/in/kumaresan-k-4289452b4"
-              target="_blank"
-              rel="noopener"
-              class="btn btn-ghost"
-            >
+            <a href={site.linkedin} target="_blank" rel="noopener" class="btn btn-ghost">
               <span>LinkedIn</span>
               <span aria-hidden="true">↗</span>
             </a>
@@ -157,7 +116,7 @@ const skillGroups = [
           <div class="portrait-wrapper">
             <img
               src="/Kumaresan%20K.webp"
-              alt="Portrait of Kumaresan Kanthasamy"
+              alt="Portrait of Kumaresan K"
               width="390"
               height="508"
               fetchpriority="high"
@@ -333,7 +292,9 @@ const skillGroups = [
               <article class="exp-card reveal-item">
                 <div class="exp-card-header">
                   <div>
-                    <h3 class="exp-role">{p.name}</h3>
+                    <h3 class="exp-role">
+                      <a href={`/projects/${p.slug}/`}>{p.name}</a>
+                    </h3>
                     <div class="exp-company">{p.type}</div>
                   </div>
                   <span class="exp-badge">{p.status}</span>
@@ -370,7 +331,9 @@ const skillGroups = [
           }
         </div>
 
-        <h3 class="projects-more-title reveal-item">More projects</h3>
+        <h3 class="projects-more-title reveal-item">
+          <a href="/projects/">More projects</a>
+        </h3>
         <div class="projects-grid">
           {
             moreProjects.map((p, idx) => (
@@ -435,7 +398,9 @@ const skillGroups = [
       <div class="container">
         <div class="section-head reveal-item">
           <p class="section-eyebrow">Engineering Background</p>
-          <h2 class="section-title">About my work.</h2>
+          <h2 class="section-title">
+            <a href="/about/">About my work.</a>
+          </h2>
         </div>
 
         <div class="about-grid">
@@ -456,7 +421,7 @@ const skillGroups = [
             </p>
             <div>
               <a
-                href="Kumaresan.pdf"
+                href="/Kumaresan.pdf"
                 target="_blank"
                 rel="noopener"
                 class="btn btn-secondary about-cta"
@@ -509,21 +474,11 @@ const skillGroups = [
               <span>Send an email</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <a
-              class="btn btn-secondary"
-              href="https://www.linkedin.com/in/kumaresan-k-4289452b4"
-              target="_blank"
-              rel="noopener"
-            >
+            <a class="btn btn-secondary" href={site.linkedin} target="_blank" rel="noopener">
               <span>LinkedIn Profile</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <a
-              class="btn btn-secondary"
-              href="https://github.com/kuman002"
-              target="_blank"
-              rel="noopener"
-            >
+            <a class="btn btn-secondary" href={site.github} target="_blank" rel="noopener">
               <span>GitHub Projects</span>
               <span aria-hidden="true">↗</span>
             </a>
@@ -533,11 +488,5 @@ const skillGroups = [
     </section>
   </main>
 
-  <!-- Clean Footer -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <span>© 2026 Kumaresan Kanthasamy · Backend & Cloud Systems Engineer</span>
-      <span>Designed for simplicity, speed & clean performance</span>
-    </div>
-  </footer>
+  <SiteFooter />
 </BaseLayout>

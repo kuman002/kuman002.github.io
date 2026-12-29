@@ -1,0 +1,72 @@
+---
+// Builds /articles/ and one page per article. With no published article it builds nothing, so no empty page exists.
+import { getCollection, render } from "astro:content";
+import { personRef } from "../../config/seo";
+import SubPage from "../../layouts/SubPage.astro";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles", ({ data }) => !data.draft);
+  articles.sort((a, b) => b.data.published.localeCompare(a.data.published));
+  if (!articles.length) return [];
+  return [
+    { params: { slug: undefined }, props: { articles, article: undefined } },
+    ...articles.map((article) => ({ params: { slug: article.id }, props: { articles, article } })),
+  ];
+}
+
+const { articles, article } = Astro.props;
+const headline = (title: string) => title.split(" | ")[0];
+const section = { name: "Articles", path: "/articles/" };
+const Content = article && (await render(article)).Content;
+---
+
+{
+  article && Content ? (
+    <SubPage
+      title={article.data.title}
+      description={article.data.description}
+      updated={article.data.updated}
+      heading={headline(article.data.title)}
+      eyebrow={`Published ${article.data.published}`}
+      crumbs={[section, { name: headline(article.data.title), path: Astro.url.pathname }]}
+      isArticle
+      schema={[
+        {
+          "@type": "TechArticle",
+          "@id": `${new URL(Astro.url.pathname, Astro.site).href}#article`,
+          headline: headline(article.data.title),
+          description: article.data.description,
+          datePublished: article.data.published,
+          dateModified: article.data.updated,
+          author: personRef,
+        },
+      ]}
+    >
+      <article class="prose">
+        <Content />
+        <p>
+          Written by <a href="/about/">Kumaresan K</a>.
+        </p>
+      </article>
+    </SubPage>
+  ) : (
+    <SubPage
+      title="Articles by Kumaresan K | Backend & Cloud"
+      description="Technical articles by Kumaresan K about backend engineering, PostgreSQL, cloud services and applied AI, based on real project work."
+      updated={articles.map(({ data }) => data.updated).sort()[articles.length - 1]}
+      heading="Articles"
+      eyebrow="Backend, cloud & applied AI"
+      crumbs={[section]}
+    >
+      <ul class="exp-points">
+        {articles.map(({ id, data }) => (
+          <li>
+            <a class="text-link" href={`/articles/${id}/`} set:text={headline(data.title)} />
+            {" · "}
+            {data.description}
+          </li>
+        ))}
+      </ul>
+    </SubPage>
+  )
+}

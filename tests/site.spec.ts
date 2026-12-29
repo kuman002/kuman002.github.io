@@ -17,7 +17,7 @@ for (const width of [360, 400, 768, 1440]) {
   });
 }
 
-for (const path of ["/", "/404"]) {
+for (const path of ["/", "/404.html", "/about/", "/projects/", "/projects/db-native-rag-widget/"]) {
   for (const width of [400, 1440]) {
     test(`${path} has no accessibility violations at ${width}px`, async ({ page }) => {
       // Reduced motion shows everything at once, so axe can check all of the text
@@ -31,6 +31,41 @@ for (const path of ["/", "/404"]) {
     });
   }
 }
+
+for (const path of ["/about/", "/projects/", "/projects/db-native-rag-widget/"]) {
+  test(`${path} fits a phone, and its menu leads back to the homepage`, async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    await page.goto(path);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+    await page.getByRole("button", { name: "Toggle navigation" }).click();
+    await page.locator("#primary-nav a", { hasText: "Skills" }).click();
+    await expect(page).toHaveURL("/#skills");
+  });
+}
+
+test("text stays in place when the web fonts arrive late", async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.route("**/*.woff2", async (route) => {
+    await new Promise((done) => setTimeout(done, 700));
+    await route.continue();
+  });
+  await page.goto("/projects/db-native-rag-widget/", { waitUntil: "networkidle" });
+  const shift = await page.evaluate(
+    () =>
+      new Promise<number>((done) => {
+        let total = 0;
+        new PerformanceObserver((list) => {
+          for (const entry of list.getEntries())
+            total += (entry as PerformanceEntry & { value: number }).value;
+        }).observe({ type: "layout-shift", buffered: true });
+        setTimeout(() => done(total), 500);
+      }),
+  );
+  expect(shift).toBeLessThan(0.05);
+});
 
 test("keyboard: skip link comes first and moves focus to the content", async ({ page }) => {
   await page.goto("/");

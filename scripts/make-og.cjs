@@ -23,7 +23,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
   </g>
   <rect x="72" y="80" width="64" height="64" rx="12" fill="none" stroke="${accent}" stroke-width="2"/>
   <text x="104" y="123" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="26" fill="${accent}">KK</text>
-  <text x="72" y="270" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="64" fill="${main}">Kumaresan Kanthasamy</text>
+  <text x="72" y="270" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="64" fill="${main}">Kumaresan K</text>
   <text x="72" y="340" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="36" fill="${accent}">Backend &amp; Cloud Systems Engineer</text>
   <text x="72" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="${muted}">TypeScript · Node.js · PostgreSQL · AWS · RAG / Agentic AI</text>
   <text x="72" y="550" font-family="Consolas, monospace" font-size="24" fill="${muted}">kumaresan.is-a.dev</text>

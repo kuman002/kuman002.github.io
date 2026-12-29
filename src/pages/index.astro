@@ -1,64 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const projects = [
-  {
-    n: "01",
-    type: "AI · BACKEND ARCHITECTURE · CDC",
-    name: "DB-Native RAG Chatbot Widget",
-    desc: "Production-ready embeddable chatbot system synchronizing knowledge from operational databases via Change Data Capture (CDC), PostgreSQL triggers, Redis BullMQ queues, and pgvector embeddings for low-latency streaming answers.",
-    stack: ["TypeScript", "PostgreSQL", "pgvector", "Redis", "BullMQ", "OpenAI"],
-    url: "https://github.com/kuman002/db-native-rag-widget",
-  },
-  {
-    n: "02",
-    type: "OFFLINE AI · DESKTOP AUTOMATION",
-    name: "M.I.L.O. — Offline AI Assistant",
-    desc: "Privacy-focused, fully offline desktop assistant engineered with Python and PyQt5. Employs Vosk for offline voice recognition, local NLP processing, and native OS automation for task scheduling and finance tracking without internet access.",
-    stack: ["Python", "PyQt5", "Vosk", "Local NLP", "Automation", "SQLite"],
-    url: "https://github.com/kuman002/M.I.L.O",
-  },
-  {
-    n: "03",
-    type: "AGENTIC WORKFLOWS · LANGGRAPH",
-    name: "Agentic AI Backend",
-    desc: "Autonomous multi-agent orchestration service built on LangGraph and FastAPI. Features ChromaDB vector storage, semantic query routing, real-time web search fallback, and multi-turn stateful conversational memory.",
-    stack: ["Python", "LangGraph", "FastAPI", "ChromaDB", "RAG", "LangChain"],
-    url: "https://github.com/kuman002/agentic-backend",
-  },
-  {
-    n: "04",
-    type: "FASTAPI · MULTI-AGENT · WEB SEARCH",
-    name: "Agentic AI Chatbot",
-    desc: "Intelligent conversational agent integrating Tavily live web search, dynamic tool invocation, and streaming response delivery over FastAPI.",
-    stack: ["Python", "FastAPI", "LangChain", "Tavily API", "Streaming", "Pydantic"],
-    url: "https://github.com/kuman002/agentic-ai-backend",
-  },
-  {
-    n: "05",
-    type: "RAG · LLAMA · VECTOR RETRIEVAL",
-    name: "Academic Notes Intelligence System",
-    desc: "RAG-powered academic document Q&A engine utilizing ChromaDB vector embeddings and localized Llama models to deliver grounded, hallucination-resistant answers with precise page-level citations.",
-    stack: ["Python", "Flask", "ChromaDB", "Llama", "LangChain", "PyPDF"],
-    url: "https://github.com/kuman002/academic-notes-ai",
-  },
-  {
-    n: "06",
-    type: "DATA PIPELINE · PLAYWRIGHT · ETL",
-    name: "Slooze Data Engineering Challenge",
-    desc: "Robust industrial web scraper and ETL transformation pipeline targeting IndiaMART catalog listings using Playwright. Features resilient retry mechanics, structured schema validation, and automated reporting.",
-    stack: ["Python", "Playwright", "ETL", "Pandas", "Data Validation", "BeautifulSoup"],
-    url: "https://github.com/kuman002/slooze-take-home-challenge",
-  },
-  {
-    n: "07",
-    type: "DATA SCIENCE · PROBABILISTIC MODELING",
-    name: "Customer Lifetime Value (CLV) Prediction",
-    desc: "E-commerce customer transaction modeling using BG/NBD and Gamma-Gamma probabilistic models alongside RFM segmentation to forecast customer churn and 12-month expected customer monetary value.",
-    stack: ["Python", "BG/NBD", "Gamma-Gamma", "RFM Analysis", "Scikit-learn"],
-    url: "https://github.com/kuman002/customer-lifetime-value-CLV",
-  },
-];
+import { featuredProjects, moreProjects } from "../data/projects";
 
 const skillGroups = [
   {
@@ -83,7 +25,7 @@ const skillGroups = [
   },
   {
     name: "Applied AI & Systems",
-    items: ["LangGraph", "ChromaDB", "RAG Systems", "Playwright ETL", "NLP (Vosk)", "Git"],
+    items: ["LangGraph", "ChromaDB", "RAG Systems", "Playwright ETL", "faster-whisper", "Git"],
   },
 ];
 ---
@@ -231,14 +173,14 @@ const skillGroups = [
     </section>
 
     <!-- Key Metrics / System Highlights -->
-    <section class="metrics-section" aria-label="Engineering Performance Metrics">
+    <section class="metrics-section" aria-label="Highlights">
       <div class="container">
         <div class="metrics-grid">
           <div class="metric-card reveal-item stagger-1">
-            <div class="metric-val">99.99%</div>
-            <div class="metric-lbl">Uptime Target</div>
+            <div class="metric-val">7 projects</div>
+            <div class="metric-lbl">Public on GitHub</div>
             <div class="metric-desc">
-              Cloud-native architectures engineered for fault-tolerant operation
+              AI backends, desktop automation, web scraping and data science
             </div>
           </div>
           <div class="metric-card reveal-item stagger-2">
@@ -254,10 +196,10 @@ const skillGroups = [
             <div class="metric-desc">Application-level envelope cipher & blind index search</div>
           </div>
           <div class="metric-card reveal-item stagger-4">
-            <div class="metric-val">7+ Systems</div>
-            <div class="metric-lbl">Shipped</div>
+            <div class="metric-val">3 certificates</div>
+            <div class="metric-lbl">IBM · Credly</div>
             <div class="metric-desc">
-              Production platforms, agentic AI backends, and data ETL pipelines
+              Machine learning, enterprise data science and data fundamentals
             </div>
           </div>
         </div>
@@ -296,9 +238,9 @@ const skillGroups = [
                 records safely inside AWS RDS PostgreSQL.
               </li>
               <li>
-                Constructed high-throughput ticket management microservices with Drizzle ORM and
-                PostgreSQL, pushing complex state validations directly into the database engine via
-                SQL CASE expressions and NULL-safe <code>IS DISTINCT FROM</code> clauses.
+                Built and refactored a ticket management system with Drizzle ORM and PostgreSQL,
+                pushing complex state validations directly into the database engine via SQL CASE
+                expressions and NULL-safe <code>IS DISTINCT FROM</code> clauses.
               </li>
               <li>
                 Standardized API Gateway JSON Schema validation contracts and packaged common
@@ -384,9 +326,53 @@ const skillGroups = [
           <h2 class="section-title">Engineered projects.</h2>
         </div>
 
+        <div class="exp-timeline">
+          {
+            featuredProjects.map((p) => (
+              <article class="exp-card reveal-item">
+                <div class="exp-card-header">
+                  <div>
+                    <h3 class="exp-role">{p.name}</h3>
+                    <div class="exp-company">{p.type}</div>
+                  </div>
+                  <span class="exp-badge">{p.status}</span>
+                </div>
+                <dl class="project-details">
+                  {Object.entries(p.details).map(([term, text]) => (
+                    <div>
+                      <dt>{term}</dt>
+                      <dd>{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div class="tech-tags">
+                  {p.stack.map((item) => (
+                    <span class="tech-tag">{item}</span>
+                  ))}
+                </div>
+                <div class="project-links">
+                  {p.links.map((link) => (
+                    <a
+                      class="btn btn-secondary"
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`${link.label}: ${p.name}`}
+                    >
+                      <span>{link.label}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+
+        <h3 class="projects-more-title reveal-item">More projects</h3>
         <div class="projects-grid">
           {
-            projects.map((p, idx) => (
+            moreProjects.map((p, idx) => (
               <a
                 class={`project-card reveal-item stagger-${(idx % 4) + 1}`}
                 href={p.url}
@@ -400,7 +386,7 @@ const skillGroups = [
                       ↗
                     </span>
                   </div>
-                  <h3 class="project-title">{p.name}</h3>
+                  <h4 class="project-title">{p.name}</h4>
                   <p class="project-desc">{p.desc}</p>
                 </div>
                 <div class="tech-tags project-card-tags">

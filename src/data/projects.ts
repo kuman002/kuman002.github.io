@@ -79,10 +79,10 @@ export const featuredProjects: FeaturedProject[] = [
 
 export const moreProjects: Project[] = [
   {
-    type: "FASTAPI · MULTI-AGENT · WEB SEARCH",
+    type: "FASTAPI · RULE-BASED ROUTING · WEB SEARCH",
     name: "Agentic AI Chatbot",
-    desc: "Intelligent conversational agent integrating Tavily live web search, dynamic tool invocation, and streaming response delivery over FastAPI.",
-    stack: ["Python", "FastAPI", "LangChain", "Tavily API", "Streaming", "Pydantic"],
+    desc: "Chat app that uses keyword rules, not a language model, to send each request to the right tool: meeting booking, weather, document questions or saved meetings. If a document has no answer, it searches the web.",
+    stack: ["Python", "FastAPI", "JavaScript", "pypdf", "DuckDuckGo Search"],
     url: "https://github.com/kuman002/agentic-ai-backend",
   },
   {
@@ -95,8 +95,8 @@ export const moreProjects: Project[] = [
   {
     type: "DATA PIPELINE · PLAYWRIGHT · ETL",
     name: "Slooze Data Engineering Challenge",
-    desc: "Robust industrial web scraper and ETL transformation pipeline targeting IndiaMART catalog listings using Playwright. Features resilient retry mechanics, structured schema validation, and automated reporting.",
-    stack: ["Python", "Playwright", "ETL", "Pandas", "Data Validation", "BeautifulSoup"],
+    desc: "Pipeline that collects product listings from IndiaMART with Playwright and BeautifulSoup, cleans prices and text with Pandas, and creates charts and a summary report on prices, suppliers and locations.",
+    stack: ["Python", "Playwright", "BeautifulSoup", "Pandas", "Matplotlib"],
     url: "https://github.com/kuman002/slooze-take-home-challenge",
   },
   {

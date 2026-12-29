@@ -46,6 +46,27 @@ for (const path of ["/about/", "/projects/", "/projects/db-native-rag-widget/"])
   });
 }
 
+test("text stays in place when the web fonts arrive late", async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.route("**/*.woff2", async (route) => {
+    await new Promise((done) => setTimeout(done, 700));
+    await route.continue();
+  });
+  await page.goto("/projects/db-native-rag-widget/", { waitUntil: "networkidle" });
+  const shift = await page.evaluate(
+    () =>
+      new Promise<number>((done) => {
+        let total = 0;
+        new PerformanceObserver((list) => {
+          for (const entry of list.getEntries())
+            total += (entry as PerformanceEntry & { value: number }).value;
+        }).observe({ type: "layout-shift", buffered: true });
+        setTimeout(() => done(total), 500);
+      }),
+  );
+  expect(shift).toBeLessThan(0.05);
+});
+
 test("keyboard: skip link comes first and moves focus to the content", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");

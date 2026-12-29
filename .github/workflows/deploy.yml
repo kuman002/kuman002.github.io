@@ -47,6 +47,12 @@ jobs:
       - name: Browser and accessibility tests
         run: npm test
 
+      # Advisory: scores vary on shared machines, so this reports but never fails the build
+      - name: Lighthouse report
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: npx --yes @lhci/cli@0.18.0 autorun
+
       # Pull requests validate the build but must not publish the site.
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'

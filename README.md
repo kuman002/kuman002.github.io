@@ -16,7 +16,7 @@ npm run build
 npm run preview
 ```
 
-The build script copies the existing portrait (`.jpg` + optimized `.webp`), résumé, CNAME, robots.txt, and sitemap into Astro's public directory before generating the static site. GitHub Actions deploys the `dist/` output to GitHub Pages.
+The build script copies the existing portrait (`.jpg` + optimized `.webp`), résumé, CNAME and robots.txt into Astro's public directory before generating the static site. GitHub Actions deploys the `dist/` output to GitHub Pages.
 
 ## Quality checks
 
@@ -27,7 +27,17 @@ npm run check         # astro check (types + Astro diagnostics)
 npm run build && npm test  # browser and accessibility tests (first time: npx playwright install --with-deps chromium)
 ```
 
-CI runs all three plus the build on every push and pull request.
+CI runs all of them on every push and pull request. Pull requests also get a Lighthouse report, which never blocks a merge.
+
+`npm run test:seo` checks only the built SEO output: titles, canonicals, structured data, sitemap and links.
+
+## Pages and SEO
+
+- `src/config/seo.ts` holds the name, job title, profiles and page titles, and builds the structured data. "K" is an initial: don't expand it or add a `familyName`.
+- `src/content/projects/*.md` are the case studies. A new file becomes a page and a sitemap entry; also add its card in `src/data/projects.ts`.
+- `src/content/articles/` holds articles. Copy `template.md`, write the article and remove `draft: true`. Until one is published, `/articles/` doesn't exist.
+- Change `updated` only when the content really changes. The sitemap shows it to search engines.
+- Reports and checklists are in `docs/seo/`.
 
 ## Fonts
 

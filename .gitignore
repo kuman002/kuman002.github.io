@@ -4,6 +4,7 @@ node_modules/
 # Build & Cache
 dist/
 test-results/
+.lighthouseci/
 .astro/
 
 # Logs

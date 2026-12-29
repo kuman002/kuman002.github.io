@@ -285,9 +285,10 @@ export function createNetworkScene(
     // ========================================================
     // 3. ARCHITECTURE PIPELINE (CALCULATE POSITIONS SAFELY)
     // ========================================================
-    const isMobile = width < 768;
-    const leftInset = isMobile ? 16 : Math.max(32, width * 0.06);
-    const rightInset = isMobile ? 16 : Math.max(32, width * 0.06);
+    // Single-column layout (900px in clean.css) has no free margin: keep the lines, drop cards, labels and pop-up
+    const isNarrow = width <= 900;
+    const leftInset = isNarrow ? 16 : Math.max(32, width * 0.06);
+    const rightInset = isNarrow ? 16 : Math.max(32, width * 0.06);
 
     const maxScroll = Math.max(1, docHeight - height);
     const scrollFraction = Math.min(1, Math.max(0, scrollCurrent / maxScroll));
@@ -566,6 +567,8 @@ export function createNetworkScene(
         ctx.arc(ptHead.x, ptHead.y, 2.6, 0, Math.PI * 2);
         ctx.fill();
 
+        if (isNarrow) return;
+
         ctx.font = "500 7.5px 'DM Mono', monospace";
         const textW = ctx.measureText(label).width;
         const chipX = ptHead.x + 8;
@@ -604,7 +607,7 @@ export function createNetworkScene(
     // 6. DRAW ALL SERVERLESS ARCHITECTURE MODULE CARDS
     // ========================================================
     renderedModules.forEach((rm) => {
-      if (!rm.isVisible) return;
+      if (isNarrow || !rm.isVisible) return;
 
       const { m, x, y, w, h } = rm;
       const isHovered = activeData?.id === m.id;
@@ -688,7 +691,7 @@ export function createNetworkScene(
     // 7. MODULE HOVER INSPECTION & TELEMETRY HUD SYNC
     // ========================================================
     let hoveredRm: ModuleRenderData | null = null;
-    if (mouse.x > 0 && mouse.y > 0) {
+    if (!isNarrow && mouse.x > 0 && mouse.y > 0) {
       for (let i = 0; i < renderedModules.length; i++) {
         const rm = renderedModules[i];
         if (!rm.isVisible) continue;
@@ -739,34 +742,25 @@ export function createNetworkScene(
       const activeId = activeData.id;
       const activeMod = renderedModules.find((rm) => rm.m.id === activeId);
 
-      if (activeMod && activeMod.isVisible) {
+      if (!isNarrow && activeMod && activeMod.isVisible) {
         const boxWidth = Math.min(340, width - 24);
         const boxHeight = 160;
 
         let targetX: number;
         let targetY: number;
 
-        if (width < 768) {
-          targetX = Math.max(12, (width - boxWidth) * 0.5);
-          if (activeMod.y + activeMod.h + boxHeight + 16 < height) {
-            targetY = activeMod.y + activeMod.h + 12;
-          } else {
-            targetY = Math.max(12, activeMod.y - boxHeight - 12);
+        if (activeMod.m.align === "left") {
+          targetX = activeMod.x + activeMod.w + 16;
+          if (targetX + boxWidth > width - 12) {
+            targetX = Math.max(12, width - boxWidth - 12);
           }
         } else {
-          if (activeMod.m.align === "left") {
-            targetX = activeMod.x + activeMod.w + 16;
-            if (targetX + boxWidth > width - 12) {
-              targetX = Math.max(12, width - boxWidth - 12);
-            }
-          } else {
-            targetX = activeMod.x - boxWidth - 16;
-            if (targetX < 12) {
-              targetX = 12;
-            }
+          targetX = activeMod.x - boxWidth - 16;
+          if (targetX < 12) {
+            targetX = 12;
           }
-          targetY = activeMod.y + activeMod.h * 0.5 - boxHeight * 0.5;
         }
+        targetY = activeMod.y + activeMod.h * 0.5 - boxHeight * 0.5;
 
         targetX = Math.max(12, Math.min(width - boxWidth - 12, targetX));
         // Real viewport height: on touch the canvas can be taller than the visible area

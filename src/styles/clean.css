@@ -272,7 +272,7 @@ img {
   border: 1px solid var(--border-accent);
   border-radius: var(--radius-full);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   color: var(--accent);
   margin-bottom: 1.5rem;
 }
@@ -421,7 +421,7 @@ img {
   justify-content: space-between;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
@@ -470,7 +470,7 @@ img {
 
 .metric-lbl {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--accent);
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -496,7 +496,7 @@ img {
 
 .section-eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -559,7 +559,7 @@ img {
 
 .exp-badge {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   padding: 0.25rem 0.65rem;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border);
@@ -602,7 +602,7 @@ img {
 
 .tech-tag {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   padding: 0.25rem 0.6rem;
   background: var(--bg-subtle);
   border: 1px solid var(--border);
@@ -652,7 +652,7 @@ img {
 
 .project-category {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--accent);
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -724,7 +724,7 @@ img {
 
 .skill-cat-title span {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--accent);
 }
 
@@ -736,7 +736,7 @@ img {
 
 .skill-pill {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   padding: 0.4rem 0.8rem;
   background: var(--bg-subtle);
   border: 1px solid var(--border);
@@ -845,7 +845,7 @@ img {
   flex-wrap: wrap;
   gap: 1rem;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: var(--text-dim);
 }
 
@@ -871,11 +871,10 @@ img {
     text-align: left;
   }
   .hero-visual {
-    order: -1;
     justify-content: flex-start;
   }
   .portrait-wrapper {
-    width: 220px;
+    width: 260px;
   }
   .metrics-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1027,7 +1026,7 @@ img {
 }
 
 /* ========================================================
-   INTRO: request crosses the pipeline (0.2s-0.95s), screen lifts away (1.25s-1.75s)
+   INTRO: request crosses the pipeline (0.1s-0.65s), screen lifts away (0.8s-1.2s)
    Shown only while html.intro is set by the inline script in index.astro
    ======================================================== */
 .intro-screen {
@@ -1044,7 +1043,7 @@ img {
   gap: 2.5rem;
   background: var(--bg);
   border-bottom: 2px solid var(--accent);
-  animation: intro-exit 0.5s cubic-bezier(0.7, 0, 0.2, 1) 1.25s forwards;
+  animation: intro-exit 0.4s cubic-bezier(0.7, 0, 0.2, 1) 0.8s forwards;
 }
 
 .intro-badge {
@@ -1052,7 +1051,7 @@ img {
   height: 4rem;
   font-size: 1.6rem;
   border-radius: var(--radius-md);
-  animation: intro-pop 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: intro-pop 0.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 .intro-rail {
@@ -1077,7 +1076,7 @@ img {
 .intro-rail::after {
   background: linear-gradient(90deg, #818cf8, var(--accent));
   transform-origin: left;
-  animation: intro-fill 0.75s linear 0.2s backwards;
+  animation: intro-fill 0.55s linear 0.1s backwards;
 }
 
 .intro-node {
@@ -1089,11 +1088,11 @@ img {
   gap: 0.75rem;
   width: 0;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.04em;
   white-space: nowrap;
   color: var(--accent);
-  animation: intro-node 0.25s ease-out calc(0.2s + var(--i) * 0.25s) backwards;
+  animation: intro-node 0.25s ease-out calc(0.1s + var(--i) * 0.18s) backwards;
 }
 
 .intro-node::before {
@@ -1112,7 +1111,7 @@ img {
   top: 2px;
   left: 0;
   width: 100%;
-  animation: intro-packet 0.75s linear 0.2s both;
+  animation: intro-packet 0.55s linear 0.1s both;
 }
 
 .intro-packet::before {
@@ -1128,10 +1127,10 @@ img {
 
 /* The hero enters as the screen lifts */
 .intro .hero-content {
-  animation-delay: 1.4s;
+  animation-delay: 0.9s;
 }
 .intro .hero-visual {
-  animation-delay: 1.52s;
+  animation-delay: 1.02s;
 }
 
 @keyframes intro-pop {

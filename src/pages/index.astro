@@ -105,8 +105,12 @@ const skillGroups = [
   </div>
   <script is:inline>
     (() => {
-      // Once per tab session; never for reduced motion or links straight to a section.
-      if (location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      // Once per tab session; never on phones, for reduced motion or links straight to a section.
+      if (
+        location.hash ||
+        matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches
+      )
+        return;
       try {
         if (sessionStorage.getItem("intro-seen")) return;
         sessionStorage.setItem("intro-seen", "1");
@@ -119,7 +123,7 @@ const skillGroups = [
       // Any input skips it
       for (const type of ["pointerdown", "keydown", "wheel", "touchstart"])
         addEventListener(type, end, { once: true, passive: true });
-      setTimeout(end, 2500); // after the delayed hero entrance; sooner would make it jump
+      setTimeout(end, 2000); // after the delayed hero entrance; sooner would make it jump
     })();
   </script>
 

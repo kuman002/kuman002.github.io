@@ -17,7 +17,7 @@ for (const width of [360, 400, 768, 1440]) {
   });
 }
 
-for (const path of ["/", "/404"]) {
+for (const path of ["/", "/404.html"]) {
   for (const width of [400, 1440]) {
     test(`${path} has no accessibility violations at ${width}px`, async ({ page }) => {
       // Reduced motion shows everything at once, so axe can check all of the text

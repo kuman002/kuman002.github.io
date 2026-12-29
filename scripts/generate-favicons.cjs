@@ -88,7 +88,7 @@ async function buildFavicons() {
 
   // 5. site.webmanifest for PWA / mobile homescreen / Chrome
   const manifest = {
-    name: "Kumaresan Kanthasamy — Portfolio",
+    name: "Kumaresan K — Portfolio",
     short_name: "Kumaresan K",
     icons: [
       {

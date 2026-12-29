@@ -3,8 +3,8 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   site: "https://kumaresan.is-a.dev",
   output: "static",
-  trailingSlash: "never",
-  build: { format: "file" },
+  trailingSlash: "always",
+  build: { format: "directory" }, // /about/index.html: GitHub Pages also redirects /about to it
 
   vite: {
     build: {

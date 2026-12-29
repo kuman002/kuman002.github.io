@@ -1,0 +1,40 @@
+---
+// On the homepage the links only scroll; other pages pass home="/"
+const { home = "" } = Astro.props;
+---
+
+<!-- Clean Sticky Navigation Header -->
+<header class="nav-header">
+  <div class="container nav-container">
+    <a href={`${home}#hero`} class="nav-logo">
+      <span class="logo-badge" aria-hidden="true">KK</span>
+      <span>Kumaresan K</span>
+    </a>
+    <nav aria-label="Main Navigation">
+      <ul class="nav-links" id="primary-nav">
+        <li><a href={`${home}#about`}>About</a></li>
+        <li><a href={`${home}#experience`}>Experience</a></li>
+        <li><a href={`${home}#projects`}>Projects</a></li>
+        <li><a href={`${home}#skills`}>Skills</a></li>
+        <li><a href={`${home}#contact`}>Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="/Kumaresan.pdf" target="_blank" rel="noopener" class="nav-cta">
+        <span>Résumé</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-label="Toggle navigation"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
